@@ -1,55 +1,58 @@
 import { motion } from "framer-motion";
-import { Code, Globe, Database, Wrench, Network } from "lucide-react";
+import type { CSSProperties } from "react";
 
 const groups = [
   {
-    Icon: Code,
-    title: "Programming",
+    title: "Programming Languages",
     color: "#8B5CF6",
-    skills: [
-      { name: "C++", level: 88 },
-      { name: "Python", level: 82 },
-      { name: "JavaScript", level: 85 },
-    ],
+    skills: ["C++", "Python", "JavaScript"],
   },
   {
-    Icon: Globe,
-    title: "Web Development",
+    title: "Frontend Development",
+    color: "#60a5fa",
+    skills: ["React.js", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"],
+  },
+  {
+    title: "Backend Development",
+    color: "#38bdf8",
+    skills: ["Node.js", "Express.js"],
+  },
+  {
+    title: "Database",
+    color: "#8E77D5",
+    skills: ["MySQL", "DBMS"],
+  },
+  {
+    title: "Cloud",
+    color: "#804FC6",
+    skills: ["AWS Cloud Foundations"],
+  },
+  {
+    title: "Networking",
+    color: "#a78bfa",
+    skills: ["CCNA", "Routing & Switching", "LAN/WAN", "Network Security"],
+  },
+  {
+    title: "Tools & Technologies",
     color: "#3B82F6",
     skills: [
-      { name: "HTML5", level: 95 },
-      { name: "CSS3", level: 90 },
-      { name: "Tailwind CSS", level: 88 },
-      { name: "Bootstrap", level: 82 },
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Postman",
+      "IntelliJ IDEA",
+      "Cisco Packet Tracer",
+      "Wireshark",
     ],
   },
   {
-    Icon: Database,
-    title: "Database",
-    color: "#a78bfa",
-    skills: [{ name: "MySQL", level: 80 }],
-  },
-  {
-    Icon: Wrench,
-    title: "Tools",
-    color: "#60a5fa",
+    title: "Core Concepts",
+    color: "#c084fc",
     skills: [
-      { name: "Git", level: 85 },
-      { name: "GitHub", level: 88 },
-      { name: "VS Code", level: 95 },
-      { name: "Postman", level: 78 },
-      { name: "IntelliJ IDEA", level: 75 },
-    ],
-  },
-  {
-    Icon: Network,
-    title: "Networking",
-    color: "#8B5CF6",
-    skills: [
-      { name: "CCNA", level: 85 },
-      { name: "Routing & Switching", level: 82 },
-      { name: "LAN/WAN", level: 80 },
-      { name: "Network Security", level: 78 },
+      "Data Structures & Algorithms",
+      "Object-Oriented Programming (OOP)",
+      "Computer Networks",
+      "Problem Solving",
     ],
   },
 ];
@@ -64,54 +67,44 @@ export function Skills() {
           viewport={{ once: true }}
           className="mb-12 text-center"
         >
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-[#a78bfa]">Skills</p>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-[#a78bfa]">
+            Skills
+          </p>
           <h2 className="font-display text-4xl font-bold md:text-5xl">
             My <span className="text-gradient">tech stack</span>
           </h2>
         </motion.div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {/* Masonry layout: cards flow into columns and keep their natural height */}
+        <div className="columns-1 gap-6 md:columns-2 lg:columns-3">
           {groups.map((g, idx) => (
             <motion.div
               key={g.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.08 }}
-              whileHover={{ y: -6 }}
-              className="glass group relative overflow-hidden rounded-2xl p-6 transition-all hover:border-[#8B5CF6]/40"
+              transition={{ delay: idx * 0.06 }}
+              style={{ "--c": g.color } as CSSProperties}
+              className="glass group relative mb-6 break-inside-avoid overflow-hidden rounded-2xl p-6 transition-all hover:border-[var(--c)]/40"
             >
               <div
-                className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-20 blur-3xl transition-opacity group-hover:opacity-40"
+                className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-15 blur-3xl transition-opacity group-hover:opacity-35"
                 style={{ background: g.color }}
               />
-              <div className="mb-5 flex items-center gap-3">
-                <span
-                  className="grid h-11 w-11 place-items-center rounded-xl text-white"
-                  style={{ background: `linear-gradient(135deg, ${g.color}, ${g.color}99)`, boxShadow: `0 0 20px ${g.color}66` }}
-                >
-                  <g.Icon className="h-5 w-5" />
-                </span>
-                <h3 className="font-display text-xl font-bold">{g.title}</h3>
-              </div>
+              <h3
+                className="relative mb-5 font-display text-lg font-semibold"
+                style={{ color: g.color }}
+              >
+                {g.title}
+              </h3>
 
-              <ul className="space-y-3">
-                {g.skills.map((s) => (
-                  <li key={s.name}>
-                    <div className="mb-1 flex justify-between text-xs text-white/70">
-                      <span>{s.name}</span>
-                      <span>{s.level}%</span>
-                    </div>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${s.level}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1.2, ease: "easeOut" }}
-                        className="h-full rounded-full"
-                        style={{ background: `linear-gradient(90deg, ${g.color}, #fff8)` }}
-                      />
-                    </div>
+              <ul className="relative flex flex-wrap gap-2.5">
+                {g.skills.map((name) => (
+                  <li
+                    key={name}
+                    className="rounded-lg border border-white/10 bg-white/5 px-3.5 py-1.5 text-sm text-white/85 transition-colors duration-300 hover:border-[var(--c)] hover:text-white"
+                  >
+                    {name}
                   </li>
                 ))}
               </ul>

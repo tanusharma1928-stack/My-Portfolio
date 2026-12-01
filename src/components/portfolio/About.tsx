@@ -12,7 +12,7 @@ const bullets = [
 const stats = [
   { Icon: Code2, value: "100+", label: "DSA Problems Solved", color: "from-[#8B5CF6] to-[#a78bfa]" },
   { Icon: Network, value: "9", label: "Months CCNA Training", color: "from-[#3B82F6] to-[#60a5fa]" },
-  { Icon: Award, value: "3+", label: "Certifications", color: "from-[#a78bfa] to-[#8B5CF6]" },
+  { Icon: Award, value: "10+", label: "Certifications", color: "from-[#a78bfa] to-[#8B5CF6]" },
   { Icon: Rocket, value: "2", label: "Major Projects", color: "from-[#60a5fa] to-[#3B82F6]" },
 ];
 

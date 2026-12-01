@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Trophy, Palette, Network } from "lucide-react";
+import { Trophy, Palette, Network, Code2 } from "lucide-react";
 
 const items = [
   {
@@ -31,6 +31,18 @@ const items = [
       "Network Security",
     ],
   },
+ {
+  Icon: Code2,
+  title: "Web Development",
+  org: "Personal & Academic Projects",
+  points: [
+    "Built responsive websites with HTML, CSS & JavaScript",
+    "Styled modern UIs with Tailwind CSS & Bootstrap",
+    "Developed this portfolio with React & TanStack Start",
+    "Version control with Git & GitHub",
+    "Deployed projects on Vercel",
+  ],
+},
 ];
 
 export function Experience() {

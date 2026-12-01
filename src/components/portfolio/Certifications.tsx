@@ -1,10 +1,15 @@
 import { motion } from "framer-motion";
-import { Award, BadgeCheck, Sparkles } from "lucide-react";
+import { Award, BadgeCheck, Sparkles, Cloud, ShieldCheck} from "lucide-react";
+import { SiPython } from "react-icons/si";
 
 const certs = [
-  { Icon: Award, title: "CCNA", org: "Cisco", color: "from-[#8B5CF6] to-[#3B82F6]" },
-  { Icon: BadgeCheck, title: "Machine Learning", org: "NPTEL", color: "from-[#3B82F6] to-[#a78bfa]" },
+  { Icon: Award, title: "CCNA", org: "Cisco NETACAD", color: "from-[#8B5CF6] to-[#3B82F6]" },
+   { Icon: SiPython, title:"Python Essential 1 & 2", org:"Cisco NETACAD", color: "from-[#a78bfa] to-[#8B5CF6]" },
+    { Icon: ShieldCheck, title:"Introduction to Cybersecurity & Industrial Cybersecurity Essentials", org:"Cisco NETACAD", color: "from-[#a78bfa] to-[#8B5CF6]" },
+  { Icon: BadgeCheck, title: "Machine Learning & DBMS", org: "NPTEL", color: "from-[#3B82F6] to-[#a78bfa]" },
   { Icon: Sparkles, title: "UI/UX Design Externship", org: "Externship Program", color: "from-[#a78bfa] to-[#8B5CF6]" },
+  { Icon: Cloud, title: "AWS Academy Graduate - Cloud Foundations & Cloud Architecting", org: "Amazon Web Services", color: "from-[#8B5CF6] to-[#60a5fa]" },
+ 
 ];
 
 export function Certifications() {
