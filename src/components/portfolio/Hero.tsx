@@ -83,7 +83,7 @@ export function Hero() {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4">
-            <a href="/resume.pdf" download className="btn-primary">
+            <a href="/tanus-resume.pdf" download className="btn-primary">
               <Download className="h-4 w-4" /> Download Resume
             </a>
             <a href="#contact" className="btn-ghost">

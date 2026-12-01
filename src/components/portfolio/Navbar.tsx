@@ -55,7 +55,7 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
-          <a href="/resume.pdf" download className="btn-primary hidden text-sm md:inline-flex">
+          <a href="/tanus-resume.pdf" download className="btn-primary hidden text-sm md:inline-flex">
             <Download className="h-4 w-4" /> Resume
           </a>
           <button
@@ -89,7 +89,7 @@ export function Navbar() {
                 </li>
               ))}
               <li>
-                <a href="/resume.pdf" download className="btn-primary mt-2 w-full justify-center">
+                <a href="/tanus-resume.pdf" download className="btn-primary mt-2 w-full justify-center">
                   <Download className="h-4 w-4" /> Resume
                 </a>
               </li>
