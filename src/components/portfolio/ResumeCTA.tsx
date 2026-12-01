@@ -25,7 +25,7 @@ export function ResumeCTA() {
           <p className="mx-auto mt-4 max-w-xl text-white/65">
             Grab a copy of my resume — it's the fastest way to see my journey at a glance.
           </p>
-          <a href="/resume.pdf" download className="btn-primary mt-8">
+          <a href="/tanus-resume.pdf" download className="btn-primary mt-8">
             <FileDown className="h-4 w-4" /> Download Resume
           </a>
         </motion.div>
