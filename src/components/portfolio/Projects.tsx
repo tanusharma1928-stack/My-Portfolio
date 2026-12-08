@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Github, Bot, ShieldAlert } from "lucide-react";
+import {Github, Bot, ShieldAlert, Network } from "lucide-react";
 
 const projects = [
   {
@@ -19,6 +19,15 @@ const projects = [
     tech: ["Python", "Machine Learning"],
     accent: "from-[#3B82F6] to-[#a78bfa]",
     githubLink:"/"
+  },
+    {
+    Icon: Network,
+    title: "Intranet Network Infrastructure",
+    desc: "Simulated enterprise network in Cisco Packet Tracer with VLAN segmentation, inter-VLAN routing, access control and secure device management.",
+    features: ["VLANs & Router-on-a-Stick", "DHCP, DNS & HTTP Services", "ACL, SSH & Port Security"],
+    tech: ["Cisco Packet Tracer", "Networking"],
+    accent: "from-[#8B5CF6] to-[#3B82F6]",
+    githubLink: "https://github.com/tanusharma1928-stack/Intranet-Network-Infrastructure"
   },
 ];
 

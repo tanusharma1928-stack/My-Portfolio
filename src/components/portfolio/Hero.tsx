@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Download, Mail, Code2, Network, Database, Cpu, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ParticleBackground } from "./ParticleBackground";
-import avatar from "@/assets/tanu-avatar.png";
+import avatar from "@/assets/tanu-avatar.jpg";
 
 const roles = [
   "Computer Science Engineering Student",
