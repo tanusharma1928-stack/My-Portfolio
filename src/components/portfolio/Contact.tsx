@@ -18,8 +18,9 @@ export function Contact() {
     }, 1400);
   };
 
-  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setForm((f) => ({ ...f, [k]: e.target.value }));
+  const set =
+    (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      setForm((f) => ({ ...f, [k]: e.target.value }));
 
   return (
     <section id="contact" className="relative scroll-mt-24 py-24">
@@ -30,7 +31,9 @@ export function Contact() {
           viewport={{ once: true }}
           className="mb-12 text-center"
         >
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-[#a78bfa]">Contact</p>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-[#a78bfa]">
+            Contact
+          </p>
           <h2 className="font-display text-4xl font-bold md:text-5xl">
             Let's <span className="text-gradient">build something</span>
           </h2>
@@ -57,7 +60,10 @@ export function Contact() {
                   <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-[#8B5CF6] to-[#3B82F6] text-white">
                     <Mail className="h-4 w-4" />
                   </span>
-                  <a href="mailto:tanusharma1928@gmail.com" className="text-white/85 hover:text-white">
+                  <a
+                    href="mailto:tanusharma1928@gmail.com"
+                    className="text-white/85 hover:text-white"
+                  >
                     tanusharma1928@gmail.com
                   </a>
                 </li>
@@ -71,13 +77,22 @@ export function Contact() {
             </div>
 
             <div className="mt-10 flex gap-3">
-              <a href="https://github.com/tanusharma1928-stack" className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/5 text-white/80 transition-all hover:border-[#8B5CF6]/50 hover:text-[#a78bfa]">
+              <a
+                href="https://github.com/tanusharma1928-stack"
+                className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/5 text-white/80 transition-all hover:border-[#8B5CF6]/50 hover:text-[#a78bfa]"
+              >
                 <Github className="h-5 w-5" />
               </a>
-              <a href="https://www.linkedin.com/in/tanu-sharma-2b362b3a1" className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/5 text-white/80 transition-all hover:border-[#3B82F6]/50 hover:text-[#60a5fa]">
+              <a
+                href="https://www.linkedin.com/in/tanu-sharma-2b362b3a1"
+                className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/5 text-white/80 transition-all hover:border-[#3B82F6]/50 hover:text-[#60a5fa]"
+              >
                 <Linkedin className="h-5 w-5" />
               </a>
-              <a href="mailto:tanusharma1928@gmail.com" className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/5 text-white/80 transition-all hover:border-[#a78bfa]/50 hover:text-[#a78bfa]">
+              <a
+                href="mailto:tanusharma1928@gmail.com"
+                className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/5 text-white/80 transition-all hover:border-[#a78bfa]/50 hover:text-[#a78bfa]"
+              >
                 <Mail className="h-5 w-5" />
               </a>
             </div>
@@ -92,7 +107,13 @@ export function Contact() {
           >
             <div className="grid gap-4 md:grid-cols-2">
               <Field label="Name" value={form.name} onChange={set("name")} required />
-              <Field label="Email" type="email" value={form.email} onChange={set("email")} required />
+              <Field
+                label="Email"
+                type="email"
+                value={form.email}
+                onChange={set("email")}
+                required
+              />
               <Field label="Company" value={form.company} onChange={set("company")} />
               <Field label="Subject" value={form.subject} onChange={set("subject")} />
             </div>
@@ -103,7 +124,12 @@ export function Contact() {
                 rows={5}
                 value={form.message}
                 onChange={set("message")}
-                className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-all focus:border-[#8B5CF6]/60 focus:bg-white/[0.07] focus:shadow-[0_0_0_4px_rgba(139,92,246,0.15)]"
+                onInput={(e) => {
+                  const t = e.currentTarget;
+                  t.style.height = "auto";
+                  t.style.height = `${t.scrollHeight}px`;
+                }}
+                className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white resize-none overflow-hidden placeholder:text-white/30 outline-none transition-all focus:border-[#8B5CF6]/60 focus:bg-white/[0.07] focus:shadow-[0_0_0_4px_rgba(139,92,246,0.15)]"
                 placeholder="Tell me about your project or opportunity..."
               />
             </div>

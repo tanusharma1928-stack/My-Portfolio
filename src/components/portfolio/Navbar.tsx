@@ -22,6 +22,15 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const goTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  e.preventDefault();
+  setOpen(false);
+  setTimeout(() => {
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    history.replaceState(null, "", href);
+  }, 300);
+};
+
   return (
     <motion.header
       initial={{ y: -80, opacity: 0 }}
@@ -81,7 +90,7 @@ export function Navbar() {
                 <li key={l.href}>
                   <a
                     href={l.href}
-                    onClick={() => setOpen(false)}
+                   onClick={(e) => goTo(e, l.href)}
                     className="block rounded-lg px-4 py-3 text-sm font-medium text-white/80 hover:bg-white/5 hover:text-white"
                   >
                     {l.label}

@@ -93,8 +93,8 @@ export function Hero() {
 
           <div className="mt-10 flex gap-6 text-xs text-white/40">
             <div><span className="text-2xl font-bold text-white">100+</span><br/>DSA Problems</div>
-            <div><span className="text-2xl font-bold text-white">10+</span><br/>Certifications</div>
-            <div><span className="text-2xl font-bold text-white">2</span><br/>Major Projects</div>
+            <div><span className="text-2xl font-bold text-white">15+</span><br/>Certifications</div>
+            <div><span className="text-2xl font-bold text-white">3</span><br/>Major Projects</div>
           </div>
         </motion.div>
 

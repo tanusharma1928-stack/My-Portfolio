@@ -6,6 +6,8 @@ const links = [
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
+  { label: "Experience", href: "#experience" },
+  { label: "Certificates", href: "#certifications" },
 ];
 
 export function Footer() {

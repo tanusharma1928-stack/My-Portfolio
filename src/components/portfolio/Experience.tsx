@@ -5,12 +5,13 @@ const items = [
   {
     Icon: Trophy,
     title: "Competitive Programming",
-    org: "Codeforces & Online Judges",
+    org: "Codeforces, Hackerrank & Online Judges",
     points: [
       "Solved 100+ Codeforces problems",
       "Strong problem-solving skills",
       "Algorithmic thinking",
       "Data Structures & Algorithms",
+      "Solve 55+ SQL Challenges on Hackerrank",
     ],
   },
   {
